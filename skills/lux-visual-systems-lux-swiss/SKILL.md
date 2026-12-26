@@ -228,6 +228,8 @@ on, antialiased.
 **Label pattern** (pervasive — nav, metadata, section headers): mono,
 `text-xs`, `uppercase`, `tracking-[0.2em]`, weight 400 inactive / 700 active,
 `text-muted-foreground` inactive → `text-foreground` active.
+Use it to name something the reader needs named, never as a decorative line
+above a heading.
 
 **Tabular figures for data.** Numerals in a column, table, chart axis, or stat
 block get `font-variant-numeric: tabular-nums` (`font-feature-settings: "tnum" 1`)
@@ -457,3 +459,32 @@ fill-opacity, and outline rings — never a new color. See
 - **No full-color images outside the named photography-content
   exception.** Default to grayscale/duotone; full color is only for
   images that are themselves the primary content (see "Images").
+
+## Subtract before you finish
+
+A screen can follow every token above and still be full of things nobody
+needs. Run this pass on each screen before calling it done:
+
+- **Normal is plain text.** Tags and status pips mark exceptions: overdue,
+  failed, unsaved. If every row carries the same badge, remove it and write
+  the state as text, with its date when that helps.
+- **Words name the state.** A dot, a color or a weight may support the word,
+  never replace it.
+- **Never invent data.** No made-up metrics, ratings, testimonials or
+  activity. If the data is missing, show an empty state that says so. Mark
+  sample data in a mockup as sample.
+- **Cut text that repeats its label.** No slogans, no decorative label above
+  a heading, no sentence explaining an obvious button. Always keep prices,
+  limits, deadlines, formats and consequences.
+- **No colored stripe down the side of a card, row or callout.**
+- **One modal at a time.** Do the smaller step inline. The exception is
+  confirming something irreversible.
+- **One loading state, then one swap.** Use a single skeleton with the size
+  of the final content, so nothing moves when it arrives.
+- **The whole row is the target.** If a row opens something, one real link
+  covers it.
+
+Then look once more and delete anything the reader would not miss. Do not
+remove a feature, filter or metric the user asked for: list it as a suggested
+cut and let them decide. The segment stripe, Structural Block and hero
+wordmark are identity, so this pass keeps them, within the limits above.

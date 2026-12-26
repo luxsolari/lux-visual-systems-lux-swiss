@@ -6,8 +6,10 @@ same tokens work as plain CSS custom properties on other stacks.
 
 ## Status pips (source / connection indicators)
 
-Inline label with a leading dot whose color encodes state. State is expressed by the
-dot color only — the text stays neutral.
+Inline label with a leading dot. The label names the state in words and the dot
+supports it; the text stays neutral. Write "GitHub disconnected", not "GitHub" beside
+a faint dot: these dots differ only in tone, which many people cannot tell apart.
+Use a pip where a state can change and matters, not on every row.
 
 ```
 inline-flex items-center gap-1.5
@@ -30,6 +32,9 @@ overlay: fixed inset-0 z-50 flex items-center justify-center bg-background/80 px
 panel:   w-full max-w-[560px] border border-foreground bg-background p-6
          font-mono text-sm
 ```
+
+One modal at a time. A step inside a modal happens inline, in the same panel. The only
+reason to open a second one is to confirm something irreversible.
 
 ## Toggle controls (theme, language, binary options)
 
@@ -362,8 +367,56 @@ tabular-nums right-aligned numeric columns, no zebra striping:
 </table>
 ```
 
+**Clickable row.** When a row opens something, one real link in the first cell
+stretches over the whole row. No click handler on the `<tr>`. There is no hover fill:
+the link underlines, and keyboard focus outlines the full row:
+
+```jsx
+<tr className="group relative border-b border-border">
+  <td className="py-2">
+    <a
+      href="/invoices/1042"
+      className="outline-none after:absolute after:inset-0 group-hover:underline
+        focus-visible:after:outline-1 focus-visible:after:-outline-offset-1
+        focus-visible:after:outline-ring"
+    >
+      Invoice 1042
+    </a>
+  </td>
+  <td className="py-2 text-right tabular-nums">$ 1,200.00</td>
+  <td className="py-2 text-right">
+    <button className="relative z-10">Download</button>
+  </td>
+</tr>
+```
+
+Text under the stretched link cannot be selected. Give any cell people copy from, and
+any second control, `relative z-10`.
+
 Markers, dividers, and header rules stay ink/muted-foreground only —
 never Blood Red (see `SKILL.md`'s "Lists / tables" guardrail).
+
+## Loading skeleton
+
+One skeleton per view, with the size of the final content, replaced once. Flat
+`bg-muted` blocks, square corners, no shimmer. `1lh` makes each block as tall as the
+line of text it stands for, so the list does not move when the data arrives:
+
+```jsx
+<div>
+  <p role="status" className="sr-only">Loading invoices</p>
+  <ul aria-hidden="true" className="list-none m-0 p-0">
+    {[0, 1, 2].map((i) => (
+      <li key={i} className="border-t border-border py-3 first:border-t-0">
+        <span className="block h-[1lh] w-2/3 bg-muted" />
+      </li>
+    ))}
+  </ul>
+</div>
+```
+
+Reserve space for anything else that arrives late: images get a `width` and `height`
+or an aspect ratio, and a button keeps its size while it works.
 
 ## Images
 

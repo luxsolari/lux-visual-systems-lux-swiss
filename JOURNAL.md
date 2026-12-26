@@ -1,5 +1,14 @@
 # Work log
 
+## 2026-12-25 — Add the subtract pass and fix the status pip rule
+
+- Changed: new closing section in SKILL.md; components.md gains a clickable row, a skeleton and a one-modal rule; status pips name the state in words. docs/components.html and docs/colors.html reworded where they stated the old pip rule, plus one sentence on tags.
+- Source: Gokhan Kurt's "How to unslop your UI, part 1", read through three written summaries, not the video. Rule wording is our own.
+- Verified: philosophy check and both package suites pass. Both patterns built with Tailwind 4.3.5 and measured in Chrome: link plus button cover the full row, focus outlines the row, skeleton and real list have equal height. Not tested: Safari, Firefox, screen readers, or whether a model follows the new section.
+- Ruled out: font `display=optional` (first-time visitors could miss the brand faces); "study real products" (not checkable in a skill); a separate plugin (rules must load with the design system).
+- Open: the showcase home page has a mono label above its title ("Claude Code plugin"), which the new label rule discourages. Left for Lux: public copy. Also open: review, release, then port to Codex and Hermes.
+- Files: skills/lux-visual-systems-lux-swiss/SKILL.md, references/components.md, docs/components.html, docs/colors.html, CHANGELOG.md.
+
 ## 2026-10-26 — README installation for all three hosts
 
 - Replace Claude-only Install with labeled Claude Code, Codex and Hermes sections, exact demo commands, collection links, execution context, Hermes active-profile scope and a new-session note. Replace the duplicate migration install block with a link to Install.

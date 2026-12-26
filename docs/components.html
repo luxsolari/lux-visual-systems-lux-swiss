@@ -126,7 +126,7 @@
             <div class="divider"><h3>Tag</h3><span class="rule"></span></div>
             <p class="measure" style="margin-bottom:24px;">Small inline badges in <code>mono</code> at 0.65rem, uppercase, 0.12em tracking, padding 2px by 8px. Four variants, all ink-only.</p>
             <div class="demo"><span class="label">Variants</span><div class="row" style="gap:10px;"><span class="tag tag-neutral">Neutral</span><span class="tag tag-signal">Signal</span><span class="tag tag-outlined"><span class="dot"></span>Outlined</span><span class="tag tag-saved"><span class="dot"></span>Saved</span></div></div>
-            <div class="measure" style="margin-top:24px;"><p class="small"><strong>Neutral</strong> is plain <code>muted-foreground</code> text. <strong>Signal</strong> (latest, highlight) inverts to a <code>foreground</code> fill. <strong>Outlined</strong> is a dashed <code>foreground</code> border at 50% with a 4px dot prefix. <strong>Saved</strong> is a solid border at 30%, text at 50%, same dot. Never <code>rounded-full</code> on a tag; never <code>primary</code> on a tag. The consumer provides the text.</p></div>
+            <div class="measure" style="margin-top:24px;"><p class="small"><strong>Neutral</strong> is plain <code>muted-foreground</code> text. <strong>Signal</strong> (latest, highlight) inverts to a <code>foreground</code> fill. <strong>Outlined</strong> is a dashed <code>foreground</code> border at 50% with a 4px dot prefix. <strong>Saved</strong> is a solid border at 30%, text at 50%, same dot. Never <code>rounded-full</code> on a tag; never <code>primary</code> on a tag. A tag marks an exception; the normal state is plain text. The consumer provides the text.</p></div>
           </section>
           <section id="card">
             <div class="divider"><h3>Card</h3><span class="rule"></span></div>
@@ -154,7 +154,7 @@
           </section>
           <section id="status-pip">
             <div class="divider"><h3>StatusPip</h3><span class="rule"></span></div>
-            <p class="measure" style="margin-bottom:24px;">An inline source or connection indicator: a 6px dot and an uppercase mono label at 0.75rem with 0.15em tracking. State is carried by the dot alone; the text stays neutral.</p>
+            <p class="measure" style="margin-bottom:24px;">An inline source or connection indicator: a 6px dot and an uppercase mono label at 0.75rem with 0.15em tracking. The label names the state in words, the dot supports it, and the text stays neutral.</p>
             <div class="demo"><span class="label">States</span><div class="row" style="gap:32px;"><span class="pip"><i></i>Connected</span><span class="pip warn"><i></i>Warning</span><span class="pip load"><i></i>Loading</span><span class="pip off"><i></i>Disconnected</span></div></div>
             <div class="measure" style="margin-top:24px;"><p class="small">Connected is <code>foreground</code>; Warning is <code>primary</code>, the accent's one sanctioned status use; Loading is <code>muted-foreground</code> at 30% with a pulse; Disconnected is <code>foreground</code> at 25%. The dot is the only element in the system that may be <code>rounded-full</code>.</p></div>
           </section>

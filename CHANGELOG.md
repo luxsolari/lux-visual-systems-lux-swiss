@@ -6,6 +6,14 @@ All notable changes to this plugin are documented here. Format follows
 
 ## [Unreleased]
 
+### Added
+- `SKILL.md` section "Subtract before you finish": a closing pass that removes badges for normal states, invented data, repeated text, colored side stripes and nested modals. Prompted by Gokhan Kurt's "How to unslop your UI, part 1".
+- Clickable table row and loading skeleton patterns in `references/components.md`.
+
+### Changed
+- Status pips now name the state in words, with the dot as support. The previous rule let the dot carry the state alone. The component and color pages match.
+- The uppercase mono label is no longer sanctioned as a decorative line above a heading.
+
 ### Changed
 - Add labeled Claude Code, Codex and Hermes README installation instructions matching the demos; consolidate the duplicate migration install example.
 
